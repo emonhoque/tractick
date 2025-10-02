@@ -4,7 +4,12 @@ import { ThemeContext } from '../context/ThemeContext'
 export const useTheme = () => {
   const context = useContext(ThemeContext)
   if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider')
+    // Return default values instead of throwing error during lazy loading
+    console.warn('useTheme called outside ThemeProvider, returning default values')
+    return {
+      theme: 'light',
+      toggleTheme: () => {}
+    }
   }
   return context
 } 

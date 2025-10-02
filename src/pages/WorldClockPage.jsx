@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Plus, Clock, Edit3, Check, X, ArrowRight, Globe } from 'lucide-react'
 import { Button } from '../components/ui/Button'
 import { useAuth } from '../hooks/useAuth'
@@ -17,7 +17,7 @@ import { migrateClockOrder } from '../utils/migration'
 import { useNavigate } from 'react-router-dom'
 import { ROUTES } from '../constants'
 
-export const WorldClockPage = () => {
+const WorldClockPage = () => {
   const navigate = useNavigate()
   const { user, firebaseAvailable } = useAuth()
   const { isEditMode, enterEditMode, exitEditMode } = useEditMode()
@@ -218,4 +218,6 @@ export const WorldClockPage = () => {
       />
     </div>
   )
-} 
+}
+
+export default WorldClockPage 

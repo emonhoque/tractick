@@ -68,9 +68,20 @@ export const AuthProvider = ({ children }) => {
     try {
       setError(null)
       const provider = new GoogleAuthProvider()
+      // Add custom parameters to handle popup blocking
+      provider.setCustomParameters({
+        prompt: 'select_account'
+      })
       await signInWithPopup(auth, provider)
     } catch (err) {
-      setError(err.message)
+      // Handle popup blocked error
+      if (err.code === 'auth/popup-blocked') {
+        setError('Popup was blocked by your browser. Please allow popups for this site.')
+      } else if (err.code === 'auth/popup-closed-by-user') {
+        setError('Sign-in was cancelled.')
+      } else {
+        setError(err.message)
+      }
       throw err
     }
   }

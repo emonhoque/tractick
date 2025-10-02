@@ -5,7 +5,7 @@ import { StopwatchDisplay } from '../components/features/stopwatch/StopwatchDisp
 import { StopwatchControls } from '../components/features/stopwatch/StopwatchControls'
 import { LapsList } from '../components/features/stopwatch/LapsList'
 
-export const StopwatchPage = () => {
+const StopwatchPage = () => {
   const { user, firebaseAvailable } = useAuth()
   const { 
     activeStopwatch, 
@@ -74,4 +74,6 @@ export const StopwatchPage = () => {
       <LapsList laps={stopwatchLaps} />
     </div>
   )
-} 
+}
+
+export default StopwatchPage 
