@@ -4,7 +4,6 @@ import { Footer } from './Footer'
 import { CustomTitleBar } from './CustomTitleBar'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { useTitleBarSpacing } from '../../hooks/useTitleBarSpacing'
-import { HomePage } from '../../pages/HomePage'
 import { ROUTES } from '../../constants'
 
 export const Layout = ({ onAuthModalOpen }) => {
@@ -27,11 +26,7 @@ export const Layout = ({ onAuthModalOpen }) => {
       </div>
       
       <main className="flex-1 mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-8 py-8" style={{ maxWidth: '1152px' }}>
-        {location.pathname === '/' ? (
-          <HomePage onAuthModalOpen={onAuthModalOpen} />
-        ) : (
-          <Outlet />
-        )}
+        <Outlet context={{ onAuthModalOpen }} />
       </main>
       <Footer />
     </div>

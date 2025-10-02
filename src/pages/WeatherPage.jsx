@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { useFirestoreCollection } from '../hooks/useFirestore'
 import { useApiKeys } from '../hooks/useApiKeys'
@@ -23,7 +23,7 @@ import {
   Sunset
 } from 'lucide-react'
 
-export const WeatherPage = () => {
+const WeatherPage = () => {
   const { user, firebaseAvailable } = useAuth()
   const { isOpenWeatherAvailable } = useApiKeys()
   const { data: clocks, loading } = useFirestoreCollection('clocks', 'order', 'asc')
@@ -345,4 +345,6 @@ export const WeatherPage = () => {
       </div>
     </div>
   )
-} 
+}
+
+export default WeatherPage 

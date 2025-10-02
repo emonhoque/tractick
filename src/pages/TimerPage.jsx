@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { useActiveTimer } from '../hooks/useActiveTimer'
 import { TimerDisplay } from '../components/features/timer/TimerDisplay'
@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { playNotificationSound } from '../utils/timer'
 
-export const TimerPage = ({ initialDuration = null }) => {
+const TimerPage = ({ initialDuration = null }) => {
   const { user, firebaseAvailable } = useAuth()
   const [showInput, setShowInput] = useState(true)
   const {
@@ -18,6 +18,11 @@ export const TimerPage = ({ initialDuration = null }) => {
     resumeTimer,
     stopTimer
   } = useActiveTimer()
+
+  const handleTimeSet = useCallback((duration) => {
+    startTimer(duration, duration)
+    setShowInput(false)
+  }, [startTimer])
 
   // Handle initial duration from protocol handler
   useEffect(() => {
@@ -48,11 +53,6 @@ export const TimerPage = ({ initialDuration = null }) => {
       Notification.requestPermission()
     }
   }, [])
-
-  const handleTimeSet = useCallback((duration) => {
-    startTimer(duration, duration)
-    setShowInput(false)
-  }, [startTimer])
 
   const handleStart = () => {
     if (activeTimer) {
@@ -145,4 +145,6 @@ export const TimerPage = ({ initialDuration = null }) => {
       </div>
     </div>
   )
-} 
+}
+
+export default TimerPage 

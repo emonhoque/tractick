@@ -1,6 +1,7 @@
+import React from 'react'
 import { Link } from 'react-router-dom'
 
-export const NotFoundPage = () => (
+const NotFoundPage = () => (
   <div className="min-h-screen flex flex-col items-center justify-center bg-white dark:bg-[#0a0a0a] p-6">
     <div className="max-w-md w-full text-center">
       <h1 className="text-6xl font-bold text-[#d90c00] mb-4">404</h1>

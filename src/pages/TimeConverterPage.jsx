@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import React, { useState, useRef } from 'react'
 import { ArrowLeft, Copy, Clock, Globe } from 'lucide-react'
 import { Button } from '../components/ui/Button'
 import { Card, CardContent } from '../components/ui/Card'
@@ -8,7 +8,7 @@ import { useFirestoreCollection } from '../hooks/useFirestore'
 import { TimezoneService } from '../utils/timezone'
 import { useNavigate } from 'react-router-dom'
 
-export const TimeConverterPage = () => {
+const TimeConverterPage = () => {
   const navigate = useNavigate()
   const { user, firebaseAvailable } = useAuth()
   const { data: clocks, loading } = useFirestoreCollection('clocks', 'order', 'asc')
@@ -347,4 +347,6 @@ export const TimeConverterPage = () => {
       </div>
     </div>
   )
-} 
+}
+
+export default TimeConverterPage 

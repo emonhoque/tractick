@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import React, { useState, useEffect } from 'react'
+import { Link, useOutletContext } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useFirestore } from '../hooks/useFirestore'
 import { useTimeFormat } from '../hooks/useTimeFormat'
@@ -19,9 +19,9 @@ import {
   History,
   Cloud
 } from 'lucide-react'
-import { NotFoundPage } from './NotFoundPage'
 
-export const HomePage = ({ onAuthModalOpen }) => {
+const HomePage = () => {
+  const { onAuthModalOpen } = useOutletContext()
   const { user, firebaseAvailable } = useAuth()
   const { use24Hour } = useTimeFormat()
   const [clocks, setClocks] = useState([])
@@ -252,4 +252,6 @@ export const HomePage = ({ onAuthModalOpen }) => {
       )}
     </div>
   )
-} 
+}
+
+export default HomePage 

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTimeFormat } from '../hooks/useTimeFormat'
 import { useAuth } from '../hooks/useAuth'
@@ -13,7 +13,7 @@ import { useApiKeys } from '../hooks/useApiKeys'
 import { ChevronLeft, ChevronRight, X, Clock, Globe, Settings, Sun, Moon, Maximize2, Minimize2 } from 'lucide-react'
 import { Button } from '../components/ui/Button'
 
-export const ScreensaverPage = () => {
+const ScreensaverPage = () => {
   // Update page title
   usePageTitle()
   
@@ -130,9 +130,6 @@ export const ScreensaverPage = () => {
     document.addEventListener('touchstart', handleActivity)
     document.addEventListener('scroll', handleActivity)
 
-    // Set up keyboard navigation
-    document.addEventListener('keydown', handleKeyDown)
-
     // Initial timer
     resetInactivityTimer()
 
@@ -142,11 +139,59 @@ export const ScreensaverPage = () => {
       document.removeEventListener('keydown', handleActivity)
       document.removeEventListener('touchstart', handleActivity)
       document.removeEventListener('scroll', handleActivity)
-      document.removeEventListener('keydown', handleKeyDown)
       
       if (inactivityTimeoutRef.current) {
         clearTimeout(inactivityTimeoutRef.current)
       }
+    }
+  }, [])
+
+  const handleNext = useCallback(() => {
+    if (clocks.length > 0) {
+      setCurrentClockIndex((prev) => {
+        const newIndex = (prev + 1) % clocks.length
+        return newIndex
+      })
+    }
+  }, [clocks.length])
+
+  const handlePrevious = useCallback(() => {
+    if (clocks.length > 0) {
+      setCurrentClockIndex((prev) => {
+        const newIndex = prev === 0 ? clocks.length - 1 : prev - 1
+        return newIndex
+      })
+    }
+  }, [clocks.length])
+
+  // Keyboard navigation handler
+  const handleKeyDown = useCallback((e) => {
+    if (clocks.length === 0) return
+
+    switch (e.key) {
+      case 'ArrowLeft':
+        e.preventDefault()
+        setShowAllLocations(false)
+        handlePrevious()
+        break
+      case 'ArrowRight':
+        e.preventDefault()
+        setShowAllLocations(false)
+        handleNext()
+        break
+      case 'Escape':
+        e.preventDefault()
+        navigate(ROUTES.HOME)
+        break
+    }
+  }, [clocks.length, handlePrevious, handleNext, navigate])
+
+  // Set up keyboard navigation in separate effect
+  useEffect(() => {
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
     }
   }, [handleKeyDown])
 
@@ -176,24 +221,6 @@ export const ScreensaverPage = () => {
 
 
 
-  const handleNext = useCallback(() => {
-    if (clocks.length > 0) {
-      setCurrentClockIndex((prev) => {
-        const newIndex = (prev + 1) % clocks.length
-        return newIndex
-      })
-    }
-  }, [clocks.length])
-
-  const handlePrevious = useCallback(() => {
-    if (clocks.length > 0) {
-      setCurrentClockIndex((prev) => {
-        const newIndex = prev === 0 ? clocks.length - 1 : prev - 1
-        return newIndex
-      })
-    }
-  }, [clocks.length])
-
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().then(() => {
@@ -211,28 +238,6 @@ export const ScreensaverPage = () => {
   }
 
 
-
-  // Keyboard navigation handler
-  const handleKeyDown = useCallback((e) => {
-    if (clocks.length === 0) return
-
-    switch (e.key) {
-      case 'ArrowLeft':
-        e.preventDefault()
-        setShowAllLocations(false)
-        handlePrevious()
-        break
-      case 'ArrowRight':
-        e.preventDefault()
-        setShowAllLocations(false)
-        handleNext()
-        break
-      case 'Escape':
-        e.preventDefault()
-        navigate(ROUTES.HOME)
-        break
-    }
-  }, [clocks.length, handlePrevious, handleNext, navigate])
 
   // Touch handlers for swipe gestures
   const handleTouchStart = (e) => {
@@ -462,4 +467,6 @@ export const ScreensaverPage = () => {
       )}
     </div>
   )
-} 
+}
+
+export default ScreensaverPage 

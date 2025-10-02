@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import React, { useState, useMemo } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { useTimeFormat } from '../hooks/useTimeFormat'
 import { useFirestoreCollection } from '../hooks/useFirestore'
@@ -22,7 +22,7 @@ import {
   Filter
 } from 'lucide-react'
 
-export const HistoryPage = () => {
+const HistoryPage = () => {
   const { user, firebaseAvailable } = useAuth()
   const { use24Hour } = useTimeFormat()
   const { data: sessions, loading } = useFirestoreCollection('sessions', 'createdAt')
@@ -470,4 +470,6 @@ export const HistoryPage = () => {
       />
     </div>
   )
-} 
+}
+
+export default HistoryPage 
